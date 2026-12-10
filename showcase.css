@@ -46,7 +46,8 @@ a.page-title:focus-visible {
 }
 
 .suite-hero,
-.apps-section {
+.apps-section,
+.faq-section {
   padding: 28px 40px 32px;
   border-bottom: 1px solid var(--ink);
 }
@@ -340,11 +341,6 @@ a.page-title:focus-visible {
   padding: 24px 24px 28px;
 }
 
-.panel-blurb[hidden],
-.panel-info[hidden] {
-  display: none;
-}
-
 .panel-blurb {
   font-size: 16px;
   margin: 0 auto 10px;
@@ -365,6 +361,11 @@ a.page-title:focus-visible {
 
 .panel-summary p:last-child {
   margin-bottom: 0;
+}
+
+.faq-item a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .panel-features {
@@ -418,6 +419,72 @@ a.page-title:focus-visible {
   outline: none;
 }
 
+.faq-item {
+  border: 1px solid var(--ink);
+  margin-bottom: 12px;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover,
+.faq-item summary:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
+
+.faq-item summary.glitch-target:hover > .glitch-fx,
+.faq-item summary.glitch-target:focus-visible > .glitch-fx {
+  animation: none;
+}
+
+.faq-item summary.glitch-target.is-glitching > .glitch-fx,
+.faq-item summary.glitch-target.is-glitching:hover > .glitch-fx,
+.faq-item summary.glitch-target.is-glitching:focus-visible > .glitch-fx {
+  animation: glitch-hover 0.26s steps(2, jump-end) 1;
+}
+
+.faq-item[open] summary {
+  border-bottom: 1px solid var(--ink);
+}
+
+.faq-mark {
+  border: 1px solid currentColor;
+  padding: 1px 5px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+.faq-body {
+  overflow: hidden;
+}
+
+.faq-item:not([open]) .faq-body {
+  height: 0;
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 14px 16px 16px;
+  font-size: 15px;
+  max-width: 46em;
+}
+
 @media (max-width: 900px) {
   .apps-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -427,7 +494,8 @@ a.page-title:focus-visible {
 
 @media (max-width: 800px) {
   .suite-hero,
-  .apps-section {
+  .apps-section,
+  .faq-section {
     padding: 16px 16px 20px;
   }
 
@@ -717,15 +785,15 @@ a.page-title:focus-visible {
 }
 
 .shot-frame-desktop {
-  --shot-cw: 1378;
-  --shot-ch: 783;
-  aspect-ratio: 1378 / 783;
+  --shot-cw: 1386;
+  --shot-ch: 784;
+  aspect-ratio: 1386 / 784;
 }
 
 .shot-frame-mobile {
-  --shot-cw: 647;
-  --shot-ch: 1300;
-  aspect-ratio: 647 / 1300;
+  --shot-cw: 649;
+  --shot-ch: 1287;
+  aspect-ratio: 649 / 1287;
 }
 
 .shot-frame:has(img),
@@ -739,12 +807,12 @@ a.page-title:focus-visible {
 
 .shot-frame-desktop:has(img),
 .shot-frame-desktop.has-img {
-  aspect-ratio: 1378 / 783;
+  aspect-ratio: 1386 / 784;
 }
 
 .shot-frame-mobile:has(img),
 .shot-frame-mobile.has-img {
-  aspect-ratio: 647 / 1300;
+  aspect-ratio: 649 / 1287;
 }
 
 .shot-frame:has(img) img,
@@ -910,7 +978,7 @@ a.page-title:focus-visible {
   .shot-board .shot-row-desktop .shot-frame,
   .shot-board .shot-row-desktop .shot-frame:has(img),
   .shot-board .shot-row-desktop .shot-frame.has-img {
-    aspect-ratio: 1378 / 783;
+    aspect-ratio: 1386 / 784;
   }
 
   .shot-board .shot-row-mobile .shot-frame,
@@ -918,7 +986,7 @@ a.page-title:focus-visible {
   .shot-board .shot-row-mobile .shot-frame.has-img,
   .shot-board .shot-row-mobile .shot-frame:not(:has(img)):not(.has-img),
   .shot-board .shot-row-mobile .shot-frame.is-placeholder {
-    aspect-ratio: 647 / 1300;
+    aspect-ratio: 649 / 1287;
   }
 }
 
@@ -1158,9 +1226,16 @@ body.lb-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-panel {
+  .app-panel,
+  .faq-body {
     transition: none !important;
     transform: none !important;
+  }
+
+  .faq-item summary.glitch-target.is-glitching > .glitch-fx,
+  .faq-item summary.glitch-target.is-glitching:hover > .glitch-fx,
+  .faq-item summary.glitch-target.is-glitching:focus-visible > .glitch-fx {
+    animation: none !important;
   }
 
   .app-tile:hover > .glitch-fx,
@@ -1174,28 +1249,4 @@ body.lb-open {
   .glitch.glitch-soft::after {
     animation: none !important;
   }
-}
-
-/* Light-theme device images: tight crops of the white laptop and phone.
-   Dark devices keep 1378 / 783 and 647 / 1300. */
-html[data-theme="WHITE"] .shot-frame-desktop:has(img),
-html[data-theme="WHITE"] .shot-frame-desktop.has-img,
-html[data-theme="WHITE"] .shot-board .shot-row-desktop .shot-frame,
-html[data-theme="WHITE"] .shot-board .shot-row-desktop .shot-frame:has(img),
-html[data-theme="WHITE"] .shot-board .shot-row-desktop .shot-frame.has-img {
-  --shot-cw: 1377;
-  --shot-ch: 774;
-  aspect-ratio: 1377 / 774;
-}
-
-html[data-theme="WHITE"] .shot-frame-mobile:has(img),
-html[data-theme="WHITE"] .shot-frame-mobile.has-img,
-html[data-theme="WHITE"] .shot-board .shot-row-mobile .shot-frame,
-html[data-theme="WHITE"] .shot-board .shot-row-mobile .shot-frame:has(img),
-html[data-theme="WHITE"] .shot-board .shot-row-mobile .shot-frame.has-img,
-html[data-theme="WHITE"] .shot-board .shot-row-mobile .shot-frame:not(:has(img)):not(.has-img),
-html[data-theme="WHITE"] .shot-board .shot-row-mobile .shot-frame.is-placeholder {
-  --shot-cw: 640;
-  --shot-ch: 1282;
-  aspect-ratio: 640 / 1282;
 }

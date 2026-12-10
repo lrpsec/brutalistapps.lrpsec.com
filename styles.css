@@ -295,6 +295,7 @@ a.site-title:focus-visible {
 .showcase-blurb,
 .panel-summary,
 .panel-features,
+.faq-item p,
 .privacy-block p {
   text-transform: none;
 }
