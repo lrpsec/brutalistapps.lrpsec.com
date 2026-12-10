@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Brutalist Apps</title>
+  <meta name="description" content="Brutalist Apps collect no data. The apps have no ads, no tracking, and no network use.">
+  <link rel="canonical" href="https://brutalistapps.lrpsec.com/privacy-policy/">
+  <meta property="og:title" content="Privacy Policy | Brutalist Apps">
+  <meta property="og:description" content="Brutalist Apps collect no data. The apps have no ads, no tracking, and no network use.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brutalistapps.lrpsec.com/privacy-policy/">
+  <meta property="og:site_name" content="Brutalist Apps">
+  <meta property="og:image" content="https://brutalistapps.lrpsec.com/og.png">
+  <meta property="og:image:alt" content="Brutalist Apps">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Privacy Policy | Brutalist Apps">
+  <meta name="twitter:description" content="Brutalist Apps collect no data. The apps have no ads, no tracking, and no network use.">
+  <meta name="twitter:image" content="https://brutalistapps.lrpsec.com/og.png">
+  <meta name="twitter:image:alt" content="Brutalist Apps">
+  <meta name="theme-color" content="#FFFFFF" id="theme-color">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Brutalist Apps",
+    "alternateName": "Brutalist Apps by LRPSEC",
+    "url": "https://brutalistapps.lrpsec.com/"
+  }
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="../favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../showcase.css?v=38">
+  <link rel="preload" as="image" href="/assets/brutalist-apps.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var KEY = 'lrpsec-theme';
+      var q = new URLSearchParams(location.search).get('theme');
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var theme = (q === 'WHITE' || q === 'BLACK') ? q
+                : (saved === 'WHITE' || saved === 'BLACK') ? saved
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'BLACK' : 'WHITE');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body data-i18n-page="privacy">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-start">
+      <a class="site-title glitch-target" href="https://lrpsec.com/" title="Portfolio" data-i18n-title="portfolioHome"><span class="glitch-fx">LRPSEC</span></a>
+      <a class="page-title glitch-target" href="/"><span class="glitch-fx"><span class="masthead-icon masthead-icon-suite" aria-hidden="true"></span>BRUTALIST APPS</span></a>
+    </div>
+    <div class="masthead-tools">
+      <div class="lang">
+        <button type="button" class="lang-btn glitch-target" id="lang-toggle" aria-expanded="false" aria-controls="lang-menu" data-i18n-aria="language" aria-label="Language">
+          <span class="glitch-fx" id="lang-current">EN</span>
+        </button>
+        <ul class="lang-menu" id="lang-menu" hidden></ul>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" data-i18n-aria="theme" aria-label="Theme"></button>
+    </div>
+  </header>
+  <main id="main" class="privacy">
+    <h1 class="privacy-title" data-glitch-title><span class="glitch glitch-load glitch-idle" data-i18n="privacy" data-text="Privacy Policy">Privacy Policy</span></h1>
+    <p class="privacy-lead">Brutalist Apps</p>
+    <section class="privacy-block" aria-labelledby="privacy-data">
+      <h2 id="privacy-data" data-i18n="data">Data</h2>
+      <p data-i18n="dataBody">Brutalist Apps collect no data.</p>
+    </section>
+    <section class="privacy-block" aria-labelledby="privacy-ads">
+      <h2 id="privacy-ads" data-i18n="ads">Ads and Tracking</h2>
+      <p data-i18n="adsBody">The apps have no ads and no tracking.</p>
+    </section>
+    <section class="privacy-block" aria-labelledby="privacy-network">
+      <h2 id="privacy-network" data-i18n="network">Network</h2>
+      <p data-i18n="networkBody">The apps do not use the network.</p>
+    </section>
+    <section class="privacy-block" aria-labelledby="privacy-permissions">
+      <h2 id="privacy-permissions" data-i18n="permissions">Permissions</h2>
+      <p data-i18n="permissionsBody">Permissions are used only for their stated features.</p>
+    </section>
+    <section class="privacy-block" aria-labelledby="privacy-contact">
+      <h2 id="privacy-contact" data-i18n="contact">Contact</h2>
+      <p>
+        <a class="privacy-mail glitch-target" href="mailto:brutalistapps@lrpsec.com"><span class="glitch-fx">
+          <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5h18.8v13H2.6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5 12 13.2 21.4 5.5"/></svg>
+          brutalistapps@lrpsec.com
+        </span></a>
+      </p>
+    </section>
+  </main>
+  <footer>
+    <p>(C) 2026 LRPSEC</p>
+    <a class="footer-link glitch-target" href="/privacy-policy/" aria-current="page"><span class="glitch-fx" data-i18n="privacy">Privacy Policy</span></a>
+    <a class="footer-mail glitch-target" href="mailto:brutalistapps@lrpsec.com"><span class="glitch-fx">
+      <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5h18.8v13H2.6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5 12 13.2 21.4 5.5"/></svg>
+      brutalistapps@lrpsec.com
+    </span></a>
+  </footer>
+  <script src="../i18n.js?v=22"></script>
+  <script src="../theme.js"></script>
+</body>
+</html>

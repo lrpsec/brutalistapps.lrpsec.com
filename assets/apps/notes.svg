@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2">
+  <path d="M10.5 10h19.5l7 7v21.5H10.5Z" stroke-miterlimit="4"/>
+  <path d="M30 10v7h5.75" stroke-linecap="butt"/>
+  <line x1="15.5" y1="22.5" x2="32.5" y2="22.5"/>
+  <line x1="15.5" y1="27.5" x2="32.5" y2="27.5"/>
+  <line x1="15.5" y1="32.5" x2="26.5" y2="32.5"/>
+</svg>
