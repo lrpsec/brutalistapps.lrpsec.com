@@ -140,7 +140,9 @@ main {
   gap: 16px;
   min-height: 44px;
   padding: 6px 24px;
+  border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
+  margin-top: -1px;
   flex-shrink: 0;
   position: sticky;
   top: 0;
