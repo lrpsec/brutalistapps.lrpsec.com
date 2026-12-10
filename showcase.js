@@ -221,8 +221,8 @@
 
   function shotPath(appId, shot) {
     var key = appId + "-" + shot.file;
-    if (DEVICE_FILES[key]) return "assets/devices/" + DEVICE_FILES[key] + ".png?v=8";
-    return "assets/devices/empty-" + shot.file + ".png?v=8";
+    if (DEVICE_FILES[key]) return "assets/devices/" + DEVICE_FILES[key] + ".png?v=9";
+    return "assets/devices/empty-" + shot.file + ".png?v=9";
   }
 
   var decodedImgs = Object.create(null);
