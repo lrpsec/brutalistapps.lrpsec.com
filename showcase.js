@@ -111,18 +111,12 @@
 
   function appCopy(app, prefix) {
     var key = copyKey(app, prefix);
-    return window.lrpsecT ? window.lrpsecT(key) : key;
+    var text = window.lrpsecT ? window.lrpsecT(key) : key;
+    return text === key ? "" : text;
   }
 
   function escapeHtml(value) {
     return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  function renderFaq() {
-    var el = document.getElementById("faq-a8b");
-    if (!el || !window.lrpsecT) return;
-    var itch = '<a href="https://lrpsec.itch.io/brutalist-apps">itch.io</a>';
-    el.innerHTML = escapeHtml(window.lrpsecT("faqA8b")).replace("{itch}", itch);
   }
 
   function byId(id) {
@@ -221,8 +215,8 @@
 
   function shotPath(appId, shot) {
     var key = appId + "-" + shot.file;
-    if (DEVICE_FILES[key]) return "assets/devices/" + DEVICE_FILES[key] + ".png?v=6";
-    return "assets/devices/empty-" + shot.file + ".png?v=6";
+    if (DEVICE_FILES[key]) return "assets/devices/" + DEVICE_FILES[key] + ".png?v=7";
+    return "assets/devices/empty-" + shot.file + ".png?v=7";
   }
 
   var decodedImgs = Object.create(null);
@@ -436,9 +430,16 @@
   function renderPanel(app) {
     panel.querySelector(".panel-name").textContent = appName(app);
     var blurbP = panel.querySelector(".panel-blurb");
-    if (blurbP) blurbP.textContent = appCopy(app, "blurb");
+    var blurb = appCopy(app, "blurb");
+    if (blurbP) {
+      blurbP.textContent = blurb;
+      blurbP.hidden = !blurb;
+    }
     var feat = panel.querySelector(".panel-features");
-    renderDescription(appCopy(app, "desc"), panel.querySelector(".panel-summary"), feat);
+    var summaryEl = panel.querySelector(".panel-summary");
+    renderDescription(appCopy(app, "desc"), summaryEl, feat);
+    var info = panel.querySelector(".panel-info");
+    if (info) info.hidden = !summaryEl.childNodes.length && (!feat || feat.hidden);
     renderShots(app);
   }
 
@@ -863,97 +864,6 @@
     runPanelHeight(from, 0, 0, -12, finish);
   }
 
-  function glitchFaqSummary(item) {
-    if (!motionOk()) return;
-    var summary = item.querySelector("summary");
-    if (!summary) return;
-    summary.classList.remove("is-glitching");
-    summary.getBoundingClientRect();
-    summary.classList.add("is-glitching");
-    if (summary._glitchTimer) clearTimeout(summary._glitchTimer);
-    summary._glitchTimer = setTimeout(function () {
-      summary.classList.remove("is-glitching");
-      summary._glitchTimer = 0;
-    }, 280);
-  }
-
-  function animateFaqBody(item, body, opening) {
-    if (item._faqTimer) {
-      clearTimeout(item._faqTimer);
-      item._faqTimer = 0;
-    }
-    glitchFaqSummary(item);
-    var from = body.getBoundingClientRect().height;
-    if (opening) {
-      item.setAttribute("open", "");
-      body.style.overflow = "hidden";
-      body.style.height = "auto";
-      var to = body.scrollHeight;
-      body.style.transition = "none";
-      body.style.height = from + "px";
-      body.getBoundingClientRect();
-      body.style.transition = "height " + MOTION_MS + "ms " + MOTION_EASE;
-      body.style.height = to + "px";
-      item._faqTimer = setTimeout(function () {
-        item._faqTimer = 0;
-        item.removeAttribute("data-faq-anim");
-        body.style.height = "";
-        body.style.transition = "";
-        body.style.overflow = "";
-      }, MOTION_MS);
-    } else {
-      body.style.overflow = "hidden";
-      body.style.transition = "none";
-      body.style.height = from + "px";
-      body.getBoundingClientRect();
-      body.style.transition = "height " + MOTION_MS + "ms " + MOTION_EASE;
-      body.style.height = "0px";
-      item._faqTimer = setTimeout(function () {
-        item._faqTimer = 0;
-        item.removeAttribute("open");
-        item.removeAttribute("data-faq-anim");
-        body.style.height = "";
-        body.style.transition = "";
-        body.style.overflow = "";
-      }, MOTION_MS);
-    }
-  }
-
-  function initFaqMotion() {
-    var items = document.querySelectorAll(".faq-item");
-    for (var i = 0; i < items.length; i++) {
-      var item = items[i];
-      var body = item.querySelector(".faq-body");
-      if (!body) {
-        body = document.createElement("div");
-        body.className = "faq-body";
-        var move = [];
-        var n;
-        for (n = item.firstChild; n; n = n.nextSibling) {
-          if (n.nodeType === 1 && n.tagName === "SUMMARY") continue;
-          move.push(n);
-        }
-        for (var j = 0; j < move.length; j++) body.appendChild(move[j]);
-        item.appendChild(body);
-      }
-      if (item.getAttribute("data-faq-ready")) continue;
-      item.setAttribute("data-faq-ready", "1");
-      var summary = item.querySelector("summary");
-      if (!summary) continue;
-      summary.addEventListener("click", function (e) {
-        if (!motionOk()) return;
-        e.preventDefault();
-        var el = this.parentNode;
-        var wrap = el.querySelector(".faq-body");
-        if (!wrap) return;
-        var opening = !el.hasAttribute("open") || el.getAttribute("data-faq-anim") === "close";
-        if (el.getAttribute("data-faq-anim") === "open") opening = false;
-        el.setAttribute("data-faq-anim", opening ? "open" : "close");
-        animateFaqBody(el, wrap, opening);
-      });
-    }
-  }
-
   function applyHash() {
     var id = resolveId((location.hash || "").replace(/^#/, ""));
     if (id && byId(id)) openApp(id, false);
@@ -1146,16 +1056,12 @@
   document.documentElement.addEventListener("lrpsec-lang", function () {
     renderOutlinks();
     refreshTiles();
-    renderFaq();
-    initFaqMotion();
     var open = panel.getAttribute("data-open");
     if (open && byId(open)) renderPanel(byId(open));
     refreshLightboxChrome();
     if (lightbox && !lightbox.hidden) showLightboxShot();
   });
 
-  renderFaq();
-  initFaqMotion();
   function afterFirstPaint(fn) {
     var start = function () {
       if (typeof requestAnimationFrame === "function") {
