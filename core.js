@@ -77,16 +77,13 @@
   function device(id, kind) {
     var plat = kind === "desktop" ? t("windows") : t("android");
     var name = appName(id);
-    var cls = kind === "desktop" ? "device laptop" : "device phone";
-    return '<div class="' + cls + '">' +
-      '<img class="device-img" data-device-kind="' + kind + '" src="' + shotUrl(kind) + '" alt="' + esc(name + " \u00b7 " + plat) + '" decoding="async">' +
-      "</div>";
+    var label = esc(name + " \u00b7 " + plat);
+    if (kind === "desktop") {
+      return '<div class="device laptop" role="img" aria-label="' + label + '"><div class="laptop-lid"><span class="laptop-cam" aria-hidden="true"></span><div class="laptop-screen" aria-hidden="true"></div></div><div class="laptop-base" aria-hidden="true"><span></span></div></div>';
+    }
+    return '<div class="device phone" role="img" aria-label="' + label + '"><span class="phone-cam" aria-hidden="true"></span><div class="phone-screen" aria-hidden="true"></div></div>';
   }
-  function updateShots() {
-    document.querySelectorAll("img[data-device-kind]").forEach(function (img) {
-      img.src = shotUrl(img.getAttribute("data-device-kind"));
-    });
-  }
+  function updateShots() {}
 
   function appById(id) { for (var i = 0; i < D.APPS.length; i++) if (D.APPS[i].id === id) return D.APPS[i]; return null; }
   function kindFor(app, platform) {
