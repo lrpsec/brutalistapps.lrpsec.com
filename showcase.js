@@ -70,7 +70,7 @@
 
   renderOutlinks();
 
-  var APPS = window.BRUTALIST_APPS || [];
+  var APPS = window.BARESUITE_APPS || [];
   var ALIASES = {
     alarms: "clock",
     alarm: "clock",

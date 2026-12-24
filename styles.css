@@ -174,8 +174,8 @@ main {
 
 .masthead-icon-suite {
   background: currentColor;
-  -webkit-mask: url("/assets/brutalist-apps.svg") center / contain no-repeat;
-  mask: url("/assets/brutalist-apps.svg") center / contain no-repeat;
+  -webkit-mask: url("/assets/baresuite.svg") center / contain no-repeat;
+  mask: url("/assets/baresuite.svg") center / contain no-repeat;
 }
 
 a.site-title {

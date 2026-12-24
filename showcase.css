@@ -1,4 +1,4 @@
-@import url("styles.css?v=31");
+@import url("styles.css?v=32");
 
 a.site-title {
   text-decoration: none;
@@ -24,7 +24,7 @@ a.site-title {
   background: transparent;
   border: 0;
   padding: 4px 8px;
-  text-transform: uppercase;
+  text-transform: none;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
