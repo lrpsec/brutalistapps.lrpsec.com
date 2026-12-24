@@ -89,10 +89,10 @@ a { color: inherit; }
   .logo { width: 22px; height: 22px; }
   .topnav { gap: 12px; }
   .site-footer { grid-template-columns: 1fr auto; }
-  .foot-brand { grid-row: 1; }
-  .foot-mail { grid-row: 1; grid-column: 2; }
-  .foot-copy { display: none; }
-  .foot-privacy { grid-column: 1 / span 2; grid-row: 2; justify-self: start; margin-top: 6px; }
+  .foot-brand { grid-row: 1; grid-column: 1; justify-self: start; }
+  .foot-mail { grid-row: 1; grid-column: 2; justify-self: end; }
+  .foot-privacy { grid-column: 1; grid-row: 2; justify-self: start; margin-top: 6px; }
+  .foot-copy { display: block; grid-column: 2; grid-row: 2; justify-self: end; margin-top: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
