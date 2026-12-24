@@ -293,3 +293,23 @@ body { background: var(--paper); color: var(--ink); }
   :root:lang(pt-BR) .topbar .wordmark,
   :root:lang(pt-PT) .topbar .wordmark { display: none; }
 }
+
+/* ===== Swiss red at-rest accents ===== */
+::selection { background: var(--red); color: #FFFFFF; }
+.topbar { border-top: 3px solid var(--red); }
+.lang-btn .caret { color: var(--red); }
+.stat-n { color: var(--red); }
+.index-head span:nth-of-type(2) { color: var(--red); font-weight: 600; }
+.index-item:hover { box-shadow: inset 3px 0 0 var(--red); }
+.index-item.on, .index-item.on:hover { box-shadow: inset 4px 0 0 var(--red); }
+.chip.on { border-color: var(--red); box-shadow: inset 0 -2px 0 var(--red); }
+.seg button[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--red); }
+.btn-fill { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+.btn-fill:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.specs-head { border-bottom: 2px solid var(--red); }
+.stepper .arrow span[aria-hidden] { color: var(--red); }
+.stepper .arrow:hover span[aria-hidden] { color: var(--paper); }
+.step-count { color: var(--red); font-weight: 600; }
+.get .section-title, .faq .section-title { border-left: 3px solid var(--red); padding-left: 10px; }
+.faq-plus::before, .faq-plus::after { background: var(--red); }
+.privacy-blocks { border-top: 2px solid var(--red); }
