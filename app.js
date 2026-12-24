@@ -29,7 +29,7 @@
       c.type = "button";
       c.className = "chip";
       c.setAttribute("data-i", String(i));
-      c.innerHTML = '<span class="num">' + B.pad(i + 1) + '</span><span data-app-name="' + a.id + '"></span>';
+      c.innerHTML = '<span class="num">' + B.pad(i + 1) + '</span>' + B.icon(a.id) + '<span data-app-name="' + a.id + '"></span>';
       c.addEventListener("click", function () { select(i, false); });
       chips.appendChild(c);
     });
@@ -40,7 +40,7 @@
       list.appendChild(d);
       var c = document.createElement("span");
       c.className = "chip soon";
-      c.innerHTML = '<span data-app-name="' + s.id + '"></span> · <span data-t="comingSoon"></span>';
+      c.innerHTML = B.icon(s.id) + '<span data-app-name="' + s.id + '"></span> · <span data-t="comingSoon"></span>';
       chips.appendChild(c);
     });
   }
