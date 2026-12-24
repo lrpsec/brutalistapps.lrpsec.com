@@ -70,21 +70,23 @@
     return '<svg class="app-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">' + (D.ICONS[id] || "") + "</svg>";
   }
 
-  /* ---------- mock devices (empty frames, no screenshots) ---------- */
+  /* ---------- mock devices (empty laptop & smartphone frames, no screenshots) ---------- */
+  function shotUrl(kind) {
+    return BASE + "assets/devices/empty-" + kind + "-" + tone() + ".png";
+  }
   function device(id, kind) {
     var plat = kind === "desktop" ? t("windows") : t("android");
     var name = appName(id);
-    var center = '<div class="mock-center">' + icon(id) + '<span class="mock-name">' + esc(name) + '</span><span class="mock-plat">' + esc(plat) + "</span></div>";
-    var label = ' role="img" aria-label="' + esc(name + " \u00b7 " + plat) + '"';
-    if (kind === "desktop") {
-      return '<div class="device win"' + label + '>' +
-        '<div class="win-bar" aria-hidden="true"><span class="win-bar-title">' + icon(id) + "<span>" + esc(name) + '</span></span><span class="win-btns"><i></i><i></i><i></i></span></div>' +
-        '<div class="mock-screen">' + center + "</div></div>";
-    }
-    return '<div class="device phone"' + label + '><span class="phone-cam" aria-hidden="true"></span>' +
-      '<div class="mock-screen"><div class="phone-status" aria-hidden="true"><span class="phone-status-time"></span><span class="phone-status-icons"><i></i><i></i><i></i></span></div>' + center + "</div></div>";
+    var cls = kind === "desktop" ? "device laptop" : "device phone";
+    return '<div class="' + cls + '">' +
+      '<img class="device-img" data-device-kind="' + kind + '" src="' + shotUrl(kind) + '" alt="' + esc(name + " \u00b7 " + plat) + '" decoding="async">' +
+      "</div>";
   }
-  function updateShots() {}
+  function updateShots() {
+    document.querySelectorAll("img[data-device-kind]").forEach(function (img) {
+      img.src = shotUrl(img.getAttribute("data-device-kind"));
+    });
+  }
 
   function appById(id) { for (var i = 0; i < D.APPS.length; i++) if (D.APPS[i].id === id) return D.APPS[i]; return null; }
   function kindFor(app, platform) {
