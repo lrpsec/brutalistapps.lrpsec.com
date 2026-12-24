@@ -4,7 +4,7 @@
  * reader, and the previous slugs book-reader, file-manager, game-launcher,
  * music-player.
  */
-window.BARESUITE_APPS = [
+window.BRUTALISTSUITE_APPS = [
   { id: "books", nameKey: "appBooks", name: "Books" },
   { id: "calculator", nameKey: "appCalculator", name: "Calculator" },
   { id: "calendar", nameKey: "appCalendar", name: "Calendar" },

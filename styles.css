@@ -128,7 +128,7 @@ body { background: var(--paper); color: var(--ink); }
 .kicker { font-size: 12px; letter-spacing: 1.4px; color: var(--red); text-transform: uppercase; }
 .stage-title { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
 .stage-title .app-icon { width: 40px; height: 40px; }
-.stage-title h1 { margin: 0; font-size: 56px; font-weight: 600; letter-spacing: -1px; line-height: 1; }
+.stage-title h2 { margin: 0; font-size: 56px; font-weight: 600; letter-spacing: -1px; line-height: 1; }
 .stage-board { margin: 26px 0; padding: 34px 28px; background: var(--board); border: 1px solid var(--boardline); display: flex; justify-content: center; min-height: 300px; align-items: center; }
 .stage-board .laptop { max-width: 720px; }
 .stage-board .phone { max-width: 250px; }
@@ -196,7 +196,7 @@ body { background: var(--paper); color: var(--ink); }
   .specimen { grid-template-columns: minmax(0, 1fr); }
   .index { display: none; }
   .stage { padding: 18px; }
-  .stage-title h1 { font-size: 34px; }
+  .stage-title h2 { font-size: 34px; }
   .stage-title .app-icon { width: 30px; height: 30px; }
   .stage-board { margin: 18px 0; padding: 18px 12px; }
   .stage-board .phone { max-width: 210px; }
@@ -214,3 +214,17 @@ body { background: var(--paper); color: var(--ink); }
 }
 
 .privacy-title { overflow-wrap: anywhere; hyphens: auto; }
+
+/* ===== Introduction ===== */
+.intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: end; padding: 56px 28px 44px; border-bottom: 1px solid var(--ink); }
+.intro-title { margin: 0; font-size: clamp(44px, 6.4vw, 92px); font-weight: 600; letter-spacing: -1.5px; line-height: 0.95; white-space: nowrap; }
+.intro-copy { max-width: 560px; }
+.intro-kicker { margin: 0 0 12px; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--red); }
+.intro-lead { margin: 0; font-size: 22px; line-height: 1.3; }
+.intro-text { margin: 12px 0 0; font-size: 15px; line-height: 1.5; opacity: 0.8; }
+@media (max-width: 859px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 32px 18px 28px; }
+  .intro-title { font-size: clamp(30px, 10.2vw, 60px); letter-spacing: -1px; }
+  .intro-lead { font-size: 18px; }
+  .intro-text { font-size: 14px; }
+}

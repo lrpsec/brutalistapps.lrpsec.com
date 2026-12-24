@@ -10,8 +10,8 @@
   var BASE = document.body.getAttribute("data-base") || "";
   var PAGE = document.body.getAttribute("data-page") || "home";
 
-  var GH = "https://github.com/lrpsec/baresuite";
-  var RELEASES = "https://github.com/lrpsec/baresuite/releases";
+  var GH = "https://github.com/lrpsec/brutalistsuite";
+  var RELEASES = "https://github.com/lrpsec/brutalistsuite/releases";
 
   function ls(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function lsSet(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }

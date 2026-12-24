@@ -11,7 +11,7 @@
       label: "App Store"
     },
     github: {
-      href: "https://github.com/lrpsec/baresuite",
+      href: "https://github.com/lrpsec/brutalistsuite",
       enabled: true,
       label: "GitHub",
       handle: "Source"
@@ -64,7 +64,7 @@
 
   renderOutlinks();
 
-  var APPS = window.BARESUITE_APPS || [];
+  var APPS = window.BRUTALISTSUITE_APPS || [];
   var ALIASES = {
     alarms: "clock",
     alarm: "clock",
