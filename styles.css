@@ -90,13 +90,13 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* ===== Swiss Specimen ===== */
 :root, [data-theme="light"] {
-  --paper: #f4f1ea; --ink: #0a0a0a; --red: #e4321b; --board: #e7e2d7;
-  --hair: rgba(10,10,10,.15); --boardline: rgba(10,10,10,.2); --accent: #e4321b;
+  --paper: #FFFFFF; --ink: #000000; --red: #FF0000; --board: #F2F2F2;
+  --hair: rgba(0,0,0,.15); --boardline: rgba(0,0,0,.2); --accent: #FF0000;
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --paper: #12110e; --ink: #f1ede3; --red: #ff5a40; --board: #1e1c18;
-  --hair: rgba(241,237,227,.18); --boardline: rgba(241,237,227,.22); --accent: #ff5a40;
+  --paper: #000000; --ink: #FFFFFF; --red: #FF0000; --board: #141414;
+  --hair: rgba(255,255,255,.18); --boardline: rgba(255,255,255,.22); --accent: #FF0000;
   color-scheme: dark;
 }
 body { background: var(--paper); color: var(--ink); }
