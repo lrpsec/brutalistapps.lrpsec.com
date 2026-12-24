@@ -121,7 +121,43 @@
     var h = (location.hash || "").replace("#", "");
     for (var j = 0; j < N; j++) if (APPS[j].id === h && j !== idx) { idx = j; render(); }
   });
-  document.addEventListener("bs-lang", render);
+
+  function buildDownloadMatrix() {
+    var box = $("#download-matrix");
+    if (!box) return;
+    var h = '<div class="dl-row dl-row-head">' +
+      '<span class="dl-col-app" data-t="apps"></span>' +
+      '<span class="dl-col-win" data-t="windows"></span>' +
+      '<span class="dl-col-and" data-t="android"></span>' +
+    '</div>';
+    APPS.forEach(function (a, i) {
+      var slug = "BrutalistSuite-" + a.id.charAt(0).toUpperCase() + a.id.slice(1);
+      h += '<div class="dl-row">' +
+        '<div class="dl-app">' +
+          '<span class="dl-num">' + B.pad(i + 1) + '</span>' +
+          B.icon(a.id) +
+          '<span class="dl-name" data-app-name="' + a.id + '">' + B.esc(B.appName(a.id)) + '</span>' +
+        '</div>' +
+        '<div class="dl-cell dl-cell-win">' +
+          (a.win
+            ? '<button type="button" class="btn btn-fill dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '-Setup.exe" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="windows"></span><span class="dl-mob-sep"> · </span>Setup</span><span class="dl-fmt">.exe</span></button>' +
+              '<button type="button" class="btn dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '-Portable.exe" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="windows"></span><span class="dl-mob-sep"> · </span>Portable</span><span class="dl-fmt">.exe</span></button>'
+            : '<span class="dl-na">—</span>') +
+        '</div>' +
+        '<div class="dl-cell dl-cell-and">' +
+          (a.and
+            ? '<button type="button" class="btn dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '.apk" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="android"></span><span class="dl-mob-sep"> · </span>APK</span><span class="dl-fmt">.apk</span></button>'
+            : '<span class="dl-na">—</span>') +
+        '</div>' +
+      '</div>';
+    });
+    box.innerHTML = h;
+    box.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = B.t(el.getAttribute("data-t")); });
+    box.querySelectorAll("[data-app-name]").forEach(function (el) { el.textContent = B.appName(el.getAttribute("data-app-name")); });
+  }
+
+  buildDownloadMatrix();
+  document.addEventListener("bs-lang", function () { render(); buildDownloadMatrix(); });
   document.addEventListener("bs-theme", function () { B.updateShots(); });
   render();
 })();

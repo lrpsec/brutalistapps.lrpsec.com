@@ -313,3 +313,35 @@ body { background: var(--paper); color: var(--ink); }
 .get .section-title, .faq .section-title { border-left: 3px solid var(--red); padding-left: 10px; }
 .faq-plus::before, .faq-plus::after { background: var(--red); }
 .privacy-blocks { border-top: 2px solid var(--red); }
+
+/* ===== Direct downloads UI (per-app + matrix) ===== */
+.dl-btn { cursor: pointer; font-family: inherit; gap: 7px; }
+.dl-btn[data-dl-pending="true"] { cursor: default; }
+.dl-ico { color: var(--red); font-weight: 700; line-height: 1; }
+.btn-fill .dl-ico { color: #FFFFFF; }
+.dl-btn:hover .dl-ico { color: var(--paper); }
+.dl-fmt { font-size: 10px; letter-spacing: 0.6px; opacity: 0.72; text-transform: lowercase; }
+.btn-fill .dl-fmt { opacity: 0.9; }
+.dl-sm { padding: 6px 10px; font-size: 11px; }
+
+.get { display: block; padding: 28px; border-top: 1px solid var(--ink); }
+.get-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.dl-matrix { margin-top: 22px; border: 1px solid var(--ink); border-top: 2px solid var(--red); }
+.dl-row { display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(0, 1.5fr) minmax(0, 0.9fr); gap: 12px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--hair); }
+.dl-row:first-child { border-top: 0; }
+.dl-row-head { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; opacity: 0.75; border-bottom: 1px solid var(--ink); padding: 9px 16px; }
+.dl-app { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dl-app .app-icon { width: 18px; height: 18px; }
+.dl-num { font-size: 12px; color: var(--red); font-variant-numeric: tabular-nums; width: 20px; flex: 0 0 auto; }
+.dl-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl-cell { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dl-na { opacity: 0.4; font-size: 12px; }
+.dl-mob-plat, .dl-mob-sep { display: none; }
+
+@media (max-width: 859px) {
+  .get { padding: 22px 18px; }
+  .dl-row-head { display: none; }
+  .dl-row { grid-template-columns: 1fr; gap: 10px; padding: 12px 14px; }
+  .dl-cell { gap: 6px; }
+  .dl-mob-plat, .dl-mob-sep { display: inline; }
+}

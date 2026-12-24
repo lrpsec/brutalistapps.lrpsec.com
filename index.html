@@ -144,14 +144,18 @@
     </section>
 
     <section class="get" id="download" aria-labelledby="get-title">
-      <div class="get-text">
-        <h2 class="section-title" id="get-title" data-t="downloads">Downloads</h2>
-        <p data-t="suiteLicense">Free and open source under the MIT license. No ads and no tracking.</p>
+      <div class="get-head">
+        <div class="get-text">
+          <h2 class="section-title" id="get-title" data-t="downloads">Downloads</h2>
+          <p data-t="suiteLicense">Free and open source under the MIT license. No ads and no tracking.</p>
+        </div>
+        <div class="get-links">
+          <button type="button" class="btn dl-btn" data-dl-pending="true" data-asset="SHA256SUMS.txt" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label">SHA256SUMS</span><span class="dl-fmt">.txt</span></button>
+          <a class="btn" href="https://github.com/lrpsec/brutalistsuite/releases" target="_blank" rel="noopener" data-t="allReleases">All releases on GitHub</a>
+          <a class="btn" href="https://github.com/lrpsec/brutalistsuite" target="_blank" rel="noopener" data-t="source">Source</a>
+        </div>
       </div>
-      <div class="get-links">
-        <a class="btn btn-fill" href="https://github.com/lrpsec/brutalistsuite/releases" target="_blank" rel="noopener" data-t="allReleases">All releases on GitHub</a>
-        <a class="btn" href="https://github.com/lrpsec/brutalistsuite" target="_blank" rel="noopener" data-t="source">Source</a>
-      </div>
+      <div class="dl-matrix" id="download-matrix"></div>
     </section>
 
     <section class="faq" id="faq" aria-labelledby="faq-title">

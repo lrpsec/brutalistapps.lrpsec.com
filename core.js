@@ -99,10 +99,26 @@
   function pad(n) { return n < 10 ? "0" + n : String(n); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+  function assetSlug(id) {
+    return "BrutalistSuite-" + id.charAt(0).toUpperCase() + id.slice(1);
+  }
+  function dlBtn(label, fmt, asset, fill) {
+    return '<button type="button" class="btn dl-btn' + (fill ? ' btn-fill' : '') + '" data-dl-pending="true" data-asset="' + esc(asset) + '" aria-disabled="true">' +
+      '<span class="dl-ico" aria-hidden="true">↓</span>' +
+      '<span class="dl-label">' + label + '</span>' +
+      '<span class="dl-fmt">' + esc(fmt) + '</span>' +
+    '</button>';
+  }
   function downloads(app, cls) {
+    var slug = assetSlug(app.id);
     var h = '<div class="downloads ' + (cls || "") + '">';
-    if (app.win) h += '<a class="btn btn-fill" href="' + RELEASES + '" target="_blank" rel="noopener" data-t="windowsDownload"></a>';
-    if (app.and) h += '<a class="btn ' + (app.win ? "" : "btn-fill") + '" href="' + RELEASES + '" target="_blank" rel="noopener" data-t="androidApk"></a>';
+    if (app.win) {
+      h += dlBtn('<span data-t="windows"></span> · Setup', '.exe', slug + '-Setup.exe', true);
+      h += dlBtn('<span data-t="windows"></span> · Portable', '.exe', slug + '-Portable.exe', false);
+    }
+    if (app.and) {
+      h += dlBtn('<span data-t="android"></span>', '.apk', slug + '.apk', !app.win);
+    }
     h += '<a class="btn" href="' + GH + '" target="_blank" rel="noopener" data-t="source"></a>';
     return h + "</div>";
   }
