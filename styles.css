@@ -65,12 +65,7 @@ a { color: inherit; }
 .phone-key-vol { top: 19%; height: 11%; }
 .phone-key-power { top: 33%; height: 7%; }
 .phone-screen { position: relative; display: flex; flex-direction: column; width: 100%; aspect-ratio: 9 / 19.5; border-radius: 25px; background: var(--paper); color: var(--ink); overflow: hidden; container-type: inline-size; }
-.phone-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 11cqw; padding: 0 7.5cqw; flex: 0 0 auto; }
-.phone-time { font-size: 4.4cqw; font-weight: 600; letter-spacing: 0.2px; line-height: 1; }
-.phone-cam { position: absolute; top: 50%; left: 50%; width: 3.6cqw; height: 3.6cqw; border-radius: 50%; background: #0a0a0a; box-shadow: 0 0 0 1px #2a2a2a; transform: translate(-50%, -50%); }
-.phone-sys { display: flex; align-items: center; gap: 2cqw; color: var(--ink); }
-.phone-sys svg { display: block; height: 3.8cqw; width: auto; fill: currentColor; max-width: none; }
-.phone-sys .phone-batt { height: 4cqw; }
+.phone-cam { position: absolute; top: 5.5cqw; left: 50%; width: 3.6cqw; height: 3.6cqw; border-radius: 50%; background: #0a0a0a; box-shadow: 0 0 0 1px #2a2a2a; transform: translate(-50%, -50%); }
 .phone-gesture { position: absolute; left: 50%; bottom: 2.6cqw; width: 30cqw; height: 1.5cqw; min-height: 3px; border-radius: 99px; background: var(--ink); transform: translateX(-50%); }
 
 .app-icon { display: block; flex: 0 0 auto; width: 22px; height: 22px; }
