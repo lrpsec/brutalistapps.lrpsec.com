@@ -11,7 +11,7 @@
       label: "App Store"
     },
     github: {
-      href: "https://github.com/lrpsec/brutalist-apps",
+      href: "https://github.com/lrpsec/baresuite",
       enabled: true,
       label: "GitHub",
       handle: "Source"

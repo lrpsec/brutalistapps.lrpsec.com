@@ -3,7 +3,7 @@
 Source for the [BARESUITE](https://baresuite.lrpsec.com/) website, served with GitHub Pages.
 
 - Website: [baresuite.lrpsec.com](https://baresuite.lrpsec.com/)
-- Apps and downloads: [lrpsec/brutalist-apps](https://github.com/lrpsec/baresuite)
+- Apps and downloads: [lrpsec/baresuite](https://github.com/lrpsec/baresuite)
 - Author: [lrpsec.com](https://lrpsec.com/)
 
 BARESUITE is a suite of minimal apps for desktop and mobile. Free and open source under the MIT license, with no ads and no tracking.
