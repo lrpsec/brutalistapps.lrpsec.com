@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="A suite of minimal apps for desktop and mobile. Free and open source under the MIT license. No ads and no tracking.">
   <meta name="twitter:image" content="https://baresuite.lrpsec.com/og.png">
   <meta name="twitter:image:alt" content="BARESUITE">
-  <meta name="theme-color" content="#FFFFFF" id="theme-color">
+  <meta name="theme-color" content="#f4f1ea" id="theme-color">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,138 +56,130 @@
   <link rel="icon" href="favicon-96.png" sizes="96x96" type="image/png">
   <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="showcase.css?v=42">
-  <link rel="preload" as="image" href="/assets/baresuite.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/devices/empty-desktop-light.png?v=9">
-  <link rel="preload" as="image" href="assets/devices/empty-desktop-dark.png?v=9">
-  <link rel="preload" as="image" href="assets/devices/empty-mobile-light.png?v=9">
-  <link rel="preload" as="image" href="assets/devices/empty-mobile-dark.png?v=9">
-
+  <link rel="preload" as="font" href="fonts/ChakraPetch-Regular.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
-      var KEY = 'lrpsec-theme';
-      var q = new URLSearchParams(location.search).get('theme');
-      var saved = null;
+      var KEY = "lrpsec-theme", saved = null;
       try { saved = localStorage.getItem(KEY); } catch (e) {}
-      var theme = (q === 'WHITE' || q === 'BLACK') ? q
-                : (saved === 'WHITE' || saved === 'BLACK') ? saved
-                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'BLACK' : 'WHITE');
-      document.documentElement.setAttribute('data-theme', theme);
+      var theme = (saved === "light" || saved === "dark") ? saved
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
 </head>
-<body data-i18n-page="apps">
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-  <header class="masthead">
-    <div class="masthead-start">
-      <a class="site-title glitch-target" href="https://lrpsec.com/" title="Portfolio" data-i18n-title="portfolioHome"><span class="glitch-fx">LRPSEC</span></a>
-      <span class="page-title"><span class="masthead-icon masthead-icon-suite" aria-hidden="true"></span>BARESUITE</span>
+<body data-page="home" data-base="" data-light-color="#f4f1ea" data-dark-color="#12110e">
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-link" href="./" aria-label="BARESUITE"><svg class="logo" viewBox="26 26 204 204" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M26 26h92v92H26zm112 0h92v92h-92zM155 43h58v58h-58zM26 138h92v92H26zm17 17h58v58h-58zM138 138h92v92h-92z"/></svg><span class="wordmark">BARESUITE</span></a>
     </div>
-    <div class="masthead-tools">
-      <div class="lang">
-        <button type="button" class="lang-btn glitch-target" id="lang-toggle" aria-expanded="false" aria-controls="lang-menu" data-i18n-aria="language" aria-label="Language">
-          <span class="glitch-fx" id="lang-current">EN</span>
+    <nav class="topnav" aria-label="BARESUITE">
+      <a href="#apps" data-t="apps">Apps</a>
+      <a href="#faq" data-t="faq">FAQ</a>
+      <a href="https://github.com/lrpsec/baresuite" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+      <div class="tools">
+        <div class="lang">
+          <button type="button" class="lang-btn" id="lang-toggle" aria-expanded="false" aria-controls="lang-menu" aria-haspopup="true" data-t-aria="language" aria-label="Language"><span id="lang-current">EN</span><span class="caret" aria-hidden="true">▾</span></button>
+          <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+        </div>
+        <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Theme">
+          <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.8"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </button>
-        <ul class="lang-menu" id="lang-menu" hidden></ul>
       </div>
-      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" data-i18n-aria="theme" aria-label="Theme"></button>
-    </div>
   </header>
   <main id="main">
-    <section class="suite-hero" aria-labelledby="suite-name">
-      <div class="suite-hero-top">
-        <span class="glitch-icon suite-mark glitch-load glitch-idle" data-glitch-icon>
-          <svg class="suite-logo" viewBox="26 26 204 204" aria-hidden="true" focusable="false">
-            <path fill="currentColor" fill-rule="evenodd" d="M26 26h92v92H26zm112 0h92v92h-92zM155 43h58v58h-58zM26 138h92v92H26zm17 17h58v58h-58zM138 138h92v92h-92z"/>
-          </svg>
-          <svg class="suite-logo slice slice-a" viewBox="26 26 204 204" aria-hidden="true" focusable="false">
-            <path fill="currentColor" fill-rule="evenodd" d="M26 26h92v92H26zm112 0h92v92h-92zM155 43h58v58h-58zM26 138h92v92H26zm17 17h58v58h-58zM138 138h92v92h-92z"/>
-          </svg>
-          <svg class="suite-logo slice slice-b" viewBox="26 26 204 204" aria-hidden="true" focusable="false">
-            <path fill="currentColor" fill-rule="evenodd" d="M26 26h92v92H26zm112 0h92v92h-92zM155 43h58v58h-58zM26 138h92v92H26zm17 17h58v58h-58zM138 138h92v92h-92z"/>
-          </svg>
-        </span>
-        <div>
-          <h1 class="suite-name" id="suite-name" data-glitch-title><span class="glitch glitch-load glitch-idle" data-text="BARESUITE">BARESUITE</span></h1>
-          <p class="suite-tagline" data-i18n="suiteTagline">A suite of minimal apps for desktop and mobile.</p>
-        </div>
-      </div>
-      <p class="suite-desc" data-i18n="suiteLicense">Free and open source under the MIT license. No ads and no tracking.</p>
+    <section class="stats" aria-label="BARESUITE">
+      <div><div class="stat-n">11</div><div class="stat-l" data-t="releasedApps">Released apps</div></div>
+      <div><div class="stat-n">11 + 11</div><div class="stat-l" data-t="winPlusAndroid">Windows + Android</div></div>
+      <div><div class="stat-n">MIT</div><div class="stat-l" data-t="freeOpenSource">Free, open source</div></div>
+      <div><div class="stat-n">0</div><div class="stat-l" data-t="adsTrackingNetwork">Ads, tracking, network</div></div>
     </section>
 
-    <section class="apps-section" aria-labelledby="apps-title">
-      <h2 class="section-title" id="apps-title" data-i18n="apps">APPS</h2>
-      <div class="apps-grid" id="apps-grid"></div>
-      <div class="app-panel" id="app-panel" hidden>
-        <div class="panel-bar">
-          <h3 class="panel-name" tabindex="-1">APP</h3>
-          <button type="button" class="panel-close glitch-target" data-i18n-aria="close" aria-label="Close"><span class="glitch-fx" data-i18n="close">Close</span></button>
-        </div>
-        <div class="panel-body">
-          <p class="panel-blurb"></p>
-          <div class="panel-media">
-            <div class="shot-board" role="group" data-i18n-aria="shotsLabel" aria-label="Screenshots"></div>
+    <div class="chip-row" id="chip-row" role="group" data-t-aria="apps"></div>
+
+    <section class="specimen" id="apps" aria-labelledby="stage-name">
+      <aside class="index" aria-label="Index">
+        <div class="index-head"><span data-t="index">Index</span> · <span>11</span> <span data-t="apps">Apps</span></div>
+        <div id="index-list"></div>
+      </aside>
+      <div class="stage" id="stage">
+        <div class="stage-head">
+          <div>
+            <div class="kicker" id="stage-kicker"></div>
+            <div class="stage-title"><span id="stage-icon"></span><h1 id="stage-name"></h1></div>
           </div>
-          <div class="panel-info">
-            <div class="panel-summary"></div>
-            <ul class="panel-features" hidden></ul>
+          <div class="seg" id="platform-seg" role="group" data-t-aria="previewPlatform"></div>
+        </div>
+        <div class="stage-board" id="stage-device"></div>
+        <div class="stage-info">
+          <div>
+            <p class="blurb" id="stage-blurb"></p>
+            <div id="stage-downloads"></div>
+          </div>
+          <div class="specs">
+            <div class="specs-head" data-t="specifications">Specifications</div>
+            <ul id="specs-list"></ul>
+            <div class="spec-row"><span data-t="platforms">Platforms</span><span id="spec-platforms"></span></div>
+            <div class="spec-row last"><span data-t="license">License</span><span data-t="mitOffline">MIT · offline</span></div>
           </div>
         </div>
+        <div class="stepper">
+          <button type="button" class="arrow" id="prev-btn"><span aria-hidden="true">←</span><span id="prev-label"></span></button>
+          <span class="step-count" id="step-count"></span>
+          <button type="button" class="arrow" id="next-btn"><span id="next-label"></span><span aria-hidden="true">→</span></button>
+        </div>
+        <p class="soon-note"><span data-t="comingSoon">Coming soon</span>: <span data-app-name="cinema"></span> · <span data-app-name="maps"></span></p>
       </div>
     </section>
 
-      <div class="hero-actions">
-        <div class="hero-outlinks" id="hero-outlinks"></div>
+    <section class="get" id="download" aria-labelledby="get-title">
+      <div class="get-text">
+        <h2 class="section-title" id="get-title" data-t="downloads">Downloads</h2>
+        <p data-t="suiteLicense">Free and open source under the MIT license. No ads and no tracking.</p>
       </div>
+      <div class="get-links">
+        <a class="btn btn-fill" href="https://github.com/lrpsec/baresuite/releases" target="_blank" rel="noopener" data-t="allReleases">All releases on GitHub</a>
+        <a class="btn" href="https://github.com/lrpsec/baresuite" target="_blank" rel="noopener" data-t="source">Source</a>
+      </div>
+    </section>
 
-    <section class="faq-section" aria-labelledby="faq-title">
-      <h2 class="section-title" id="faq-title" data-i18n="faq">FAQ</h2>
-      <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ1">What is BARESUITE?</span></summary>
-        <p data-i18n="faqA1">BARESUITE is a suite of simple, no-nonsense apps for desktop and mobile. Each one does one job, looks the same everywhere, and stays out of your way.</p>
-      </details>
-      <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ2">Is BARESUITE free to use?</span></summary>
-        <p data-i18n="faqA2">Yes. Every app is free to download and use, with no trials, no paywalls and no premium tier. Every app is also open source under the MIT license.</p>
-      </details>
-      <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ3">Do the apps include advertisements, trackers, or telemetry?</span></summary>
-        <p data-i18n="faqA3">No. There are no ads, no trackers and no telemetry of any kind. What you do in the apps stays on your device.</p>
-      </details>
-      <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ4">Do the apps work offline?</span></summary>
-        <p data-i18n="faqA4">Yes. Everything runs locally on your device, so you don't need an internet connection to use any of the apps.</p>
-      </details>
-      <details class="faq-item">
-        <summary class="glitch-target"><span class="glitch-fx" data-i18n="faqQ5">Can I use individual apps without installing the entire suite?</span></summary>
-        <p data-i18n="faqA5">Yes. Every app is its own download, so you can install just the ones you need and skip the rest.</p>
-      </details>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title" data-t="faq">FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><span class="faq-n">01</span><span data-t="faqQ1"></span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-t="faqA1"></p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-n">02</span><span data-t="faqQ2"></span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-t="faqA2"></p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-n">03</span><span data-t="faqQ3"></span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-t="faqA3"></p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-n">04</span><span data-t="faqQ4"></span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-t="faqA4"></p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-n">05</span><span data-t="faqQ5"></span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-t="faqA5"></p>
+        </details>
+      </div>
     </section>
   </main>
-  <footer>
-    <p>(C) 2026 LRPSEC</p>
-    <a class="footer-link glitch-target" href="/privacy-policy/"><span class="glitch-fx" data-i18n="privacy">Privacy Policy</span></a>
-    <a class="footer-mail glitch-target" href="mailto:baresuite@lrpsec.com"><span class="glitch-fx">
-      <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5h18.8v13H2.6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5 12 13.2 21.4 5.5"/></svg>
-      baresuite@lrpsec.com
-    </span></a>
+  <footer class="site-footer">
+    <p class="foot-brand"><a href="https://lrpsec.com/" target="_blank" rel="noopener">BARESUITE <span data-t="by">by</span> LRPSEC</a></p>
+    <p class="foot-copy">(C) 2026 LRPSEC</p>
+    <a class="foot-privacy" href="privacy-policy/" data-t="privacy">Privacy Policy</a>
+    <a class="foot-mail" href="mailto:baresuite@lrpsec.com">baresuite@lrpsec.com</a>
   </footer>
-  <div id="shot-lightbox" class="shot-lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshots">
-    <button type="button" class="shot-lb-close" data-i18n-aria="close" aria-label="Close"><span aria-hidden="true">X</span></button>
-    <button type="button" class="shot-lb-nav shot-lb-prev" data-i18n-aria="previous" aria-label="Previous"><span aria-hidden="true">&lt;</span></button>
-    <div class="shot-lb-stage">
-      <img class="shot-lb-img" alt="" hidden>
-      <div class="shot-lb-ph" hidden>
-        <span class="shot-ph-kicker"></span>
-        <span class="shot-ph-label"></span>
-      </div>
-    </div>
-    <button type="button" class="shot-lb-nav shot-lb-next" data-i18n-aria="next" aria-label="Next"><span aria-hidden="true">&gt;</span></button>
-    <p class="shot-lb-status vis-hidden" aria-live="polite"></p>
-  </div>
-  <script src="i18n.js?v=26"></script>
-  <script src="theme.js"></script>
-  <script src="apps.js?v=2"></script>
-  <script src="showcase.js?v=40"></script>
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
