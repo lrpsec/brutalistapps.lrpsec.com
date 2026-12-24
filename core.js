@@ -81,7 +81,21 @@
     if (kind === "desktop") {
       return '<div class="device laptop" role="img" aria-label="' + label + '"><div class="laptop-lid"><span class="laptop-cam" aria-hidden="true"></span><div class="laptop-screen" aria-hidden="true"></div></div><div class="laptop-base" aria-hidden="true"><span></span></div></div>';
     }
-    return '<div class="device phone" role="img" aria-label="' + label + '"><span class="phone-cam" aria-hidden="true"></span><div class="phone-screen" aria-hidden="true"></div></div>';
+    return '<div class="device phone" role="img" aria-label="' + label + '">' +
+      '<span class="phone-key phone-key-vol" aria-hidden="true"></span><span class="phone-key phone-key-power" aria-hidden="true"></span>' +
+      '<div class="phone-screen" aria-hidden="true">' +
+        '<div class="phone-status">' +
+          '<span class="phone-time">9:41</span>' +
+          '<span class="phone-cam"></span>' +
+          '<span class="phone-sys">' +
+            '<svg viewBox="0 0 14 12" class="phone-sig"><rect x="0" y="8.5" width="2.4" height="3.5"/><rect x="3.8" y="6" width="2.4" height="6"/><rect x="7.6" y="3" width="2.4" height="9"/><rect x="11.4" y="0" width="2.4" height="12"/></svg>' +
+            '<svg viewBox="0 0 16 12" class="phone-wifi"><path d="M8 11.2 0.6 3.9a10.5 10.5 0 0 1 14.8 0Z"/></svg>' +
+            '<svg viewBox="0 0 24 12" class="phone-batt"><rect x="0.6" y="0.6" width="20" height="10.8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="3" y="3" width="12" height="6"/><rect x="21.6" y="4" width="2" height="4"/></svg>' +
+          '</span>' +
+        '</div>' +
+        '<span class="phone-gesture"></span>' +
+      '</div>' +
+    '</div>';
   }
   function updateShots() {}
 
