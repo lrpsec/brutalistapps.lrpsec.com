@@ -112,12 +112,7 @@
     return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  function renderFaq() {
-    var el = document.getElementById("faq-a8b");
-    if (!el || !window.lrpsecT) return;
-    var itch = '<a href="https://lrpsec.itch.io/brutalist-apps">itch.io</a>';
-    el.innerHTML = escapeHtml(window.lrpsecT("faqA8b")).replace("{itch}", itch);
-  }
+  function renderFaq() {}
 
   function byId(id) {
     for (var i = 0; i < APPS.length; i++) if (APPS[i].id === id) return APPS[i];
