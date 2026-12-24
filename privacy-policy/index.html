@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="BARESUITE collects no data. The apps have no ads, no tracking, and no network use.">
   <meta name="twitter:image" content="https://baresuite.lrpsec.com/og.png">
   <meta name="twitter:image:alt" content="BARESUITE">
-  <meta name="theme-color" content="#FFFFFF" id="theme-color">
+  <meta name="theme-color" content="#f4f1ea" id="theme-color">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,76 +35,79 @@
   <link rel="icon" href="../favicon-96.png" sizes="96x96" type="image/png">
   <link rel="icon" href="../favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="../showcase.css?v=42">
-  <link rel="preload" as="image" href="/assets/baresuite.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="../fonts/ChakraPetch-Regular.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
   <script>
     (function () {
-      var KEY = 'lrpsec-theme';
-      var q = new URLSearchParams(location.search).get('theme');
-      var saved = null;
+      var KEY = "lrpsec-theme", saved = null;
       try { saved = localStorage.getItem(KEY); } catch (e) {}
-      var theme = (q === 'WHITE' || q === 'BLACK') ? q
-                : (saved === 'WHITE' || saved === 'BLACK') ? saved
-                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'BLACK' : 'WHITE');
-      document.documentElement.setAttribute('data-theme', theme);
+      var theme = (saved === "light" || saved === "dark") ? saved
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
 </head>
-<body data-i18n-page="privacy">
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-  <header class="masthead">
-    <div class="masthead-start">
-      <a class="site-title glitch-target" href="https://lrpsec.com/" title="Portfolio" data-i18n-title="portfolioHome"><span class="glitch-fx">LRPSEC</span></a>
-      <a class="page-title glitch-target" href="/"><span class="glitch-fx"><span class="masthead-icon masthead-icon-suite" aria-hidden="true"></span>BARESUITE</span></a>
+<body data-page="privacy" data-base="../" data-light-color="#f4f1ea" data-dark-color="#12110e">
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-link" href="../" aria-label="BARESUITE"><svg class="logo" viewBox="26 26 204 204" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M26 26h92v92H26zm112 0h92v92h-92zM155 43h58v58h-58zM26 138h92v92H26zm17 17h58v58h-58zM138 138h92v92h-92z"/></svg><span class="wordmark">BARESUITE</span></a>
     </div>
-    <div class="masthead-tools">
-      <div class="lang">
-        <button type="button" class="lang-btn glitch-target" id="lang-toggle" aria-expanded="false" aria-controls="lang-menu" data-i18n-aria="language" aria-label="Language">
-          <span class="glitch-fx" id="lang-current">EN</span>
+    <nav class="topnav" aria-label="BARESUITE">
+      <a href="../#apps" data-t="apps">Apps</a>
+      <a href="../#faq" data-t="faq">FAQ</a>
+      <a href="https://github.com/lrpsec/baresuite" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+      <div class="tools">
+        <div class="lang">
+          <button type="button" class="lang-btn" id="lang-toggle" aria-expanded="false" aria-controls="lang-menu" aria-haspopup="true" data-t-aria="language" aria-label="Language"><span id="lang-current">EN</span><span class="caret" aria-hidden="true">▾</span></button>
+          <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+        </div>
+        <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Theme">
+          <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.8"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </button>
-        <ul class="lang-menu" id="lang-menu" hidden></ul>
       </div>
-      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" data-i18n-aria="theme" aria-label="Theme"></button>
-    </div>
   </header>
   <main id="main" class="privacy">
-    <h1 class="privacy-title" data-glitch-title><span class="glitch glitch-load glitch-idle" data-i18n="privacy" data-text="Privacy Policy">Privacy Policy</span></h1>
+    <p class="privacy-kicker"><a href="../" data-t="backToSuite">Back to BARESUITE</a></p>
+    <h1 class="privacy-title" data-t="privacy">Privacy Policy</h1>
     <p class="privacy-lead">BARESUITE</p>
-    <section class="privacy-block" aria-labelledby="privacy-data">
-      <h2 id="privacy-data" data-i18n="data">Data</h2>
-      <p data-i18n="dataBody">BARESUITE collects no data.</p>
-    </section>
-    <section class="privacy-block" aria-labelledby="privacy-ads">
-      <h2 id="privacy-ads" data-i18n="ads">Ads and Tracking</h2>
-      <p data-i18n="adsBody">The apps have no ads and no tracking.</p>
-    </section>
-    <section class="privacy-block" aria-labelledby="privacy-network">
-      <h2 id="privacy-network" data-i18n="network">Network</h2>
-      <p data-i18n="networkBody">The apps do not use the network.</p>
-    </section>
-    <section class="privacy-block" aria-labelledby="privacy-permissions">
-      <h2 id="privacy-permissions" data-i18n="permissions">Permissions</h2>
-      <p data-i18n="permissionsBody">Permissions are used only for their stated features.</p>
-    </section>
-    <section class="privacy-block" aria-labelledby="privacy-contact">
-      <h2 id="privacy-contact" data-i18n="contact">Contact</h2>
-      <p>
-        <a class="privacy-mail glitch-target" href="mailto:baresuite@lrpsec.com"><span class="glitch-fx">
-          <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5h18.8v13H2.6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5 12 13.2 21.4 5.5"/></svg>
-          baresuite@lrpsec.com
-        </span></a>
-      </p>
-    </section>
+    <div class="privacy-blocks">
+      <section class="privacy-block" aria-labelledby="privacy-data">
+        <span class="privacy-n" aria-hidden="true">01</span>
+        <h2 id="privacy-data" data-t="dataTitle"></h2>
+        <p data-t="dataBody"></p>
+      </section>
+      <section class="privacy-block" aria-labelledby="privacy-ads">
+        <span class="privacy-n" aria-hidden="true">02</span>
+        <h2 id="privacy-ads" data-t="adsTitle"></h2>
+        <p data-t="adsBody"></p>
+      </section>
+      <section class="privacy-block" aria-labelledby="privacy-network">
+        <span class="privacy-n" aria-hidden="true">03</span>
+        <h2 id="privacy-network" data-t="networkTitle"></h2>
+        <p data-t="networkBody"></p>
+      </section>
+      <section class="privacy-block" aria-labelledby="privacy-permissions">
+        <span class="privacy-n" aria-hidden="true">04</span>
+        <h2 id="privacy-permissions" data-t="permissionsTitle"></h2>
+        <p data-t="permissionsBody"></p>
+      </section>
+      <section class="privacy-block" aria-labelledby="privacy-contact">
+        <span class="privacy-n" aria-hidden="true">05</span>
+        <h2 id="privacy-contact" data-t="contactTitle"></h2>
+        <p><a class="privacy-mail" href="mailto:baresuite@lrpsec.com">baresuite@lrpsec.com</a></p>
+      </section>
+    </div>
   </main>
-  <footer>
-    <p>(C) 2026 LRPSEC</p>
-    <a class="footer-link glitch-target" href="/privacy-policy/" aria-current="page"><span class="glitch-fx" data-i18n="privacy">Privacy Policy</span></a>
-    <a class="footer-mail glitch-target" href="mailto:baresuite@lrpsec.com"><span class="glitch-fx">
-      <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5h18.8v13H2.6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" d="M2.6 5.5 12 13.2 21.4 5.5"/></svg>
-      baresuite@lrpsec.com
-    </span></a>
+  <footer class="site-footer">
+    <p class="foot-brand"><a href="https://lrpsec.com/" target="_blank" rel="noopener">BARESUITE <span data-t="by">by</span> LRPSEC</a></p>
+    <p class="foot-copy">(C) 2026 LRPSEC</p>
+    <a class="foot-privacy" href="../privacy-policy/" data-t="privacy">Privacy Policy</a>
+    <a class="foot-mail" href="mailto:baresuite@lrpsec.com">baresuite@lrpsec.com</a>
   </footer>
-  <script src="../i18n.js?v=25"></script>
-  <script src="../theme.js"></script>
+  <script src="../data.js"></script>
+  <script src="../core.js"></script>
 </body>
 </html>
