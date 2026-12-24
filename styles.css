@@ -296,7 +296,6 @@ body { background: var(--paper); color: var(--ink); }
 
 /* ===== Swiss red at-rest accents ===== */
 ::selection { background: var(--red); color: #FFFFFF; }
-.topbar { border-top: 3px solid var(--red); }
 .lang-btn .caret { color: var(--red); }
 .stat-n { color: var(--red); }
 .index-head span:nth-of-type(2) { color: var(--red); font-weight: 600; }
@@ -326,8 +325,12 @@ body { background: var(--paper); color: var(--ink); }
 
 .get { display: block; padding: 28px; border-top: 1px solid var(--ink); }
 .get-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-.dl-matrix { margin-top: 22px; border: 1px solid var(--ink); border-top: 2px solid var(--red); }
-.dl-row { display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(0, 1.5fr) minmax(0, 0.9fr); gap: 12px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--hair); }
+.dl-matrix { margin-top: 14px; border: 1px solid var(--ink); border-top: 2px solid var(--red); }
+.dl-suite-bar { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--ink); border-left: 4px solid var(--red); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.dl-suite-info { display: flex; flex-direction: column; gap: 2px; }
+.dl-suite-kicker { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--red); }
+.dl-suite-title { font-size: 16px; font-weight: 600; }
+.dl-row { display: grid; grid-template-columns: minmax(170px, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 12px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--hair); }
 .dl-row:first-child { border-top: 0; }
 .dl-row-head { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; opacity: 0.75; border-bottom: 1px solid var(--ink); padding: 9px 16px; }
 .dl-app { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -341,7 +344,8 @@ body { background: var(--paper); color: var(--ink); }
 @media (max-width: 859px) {
   .get { padding: 22px 18px; }
   .dl-row-head { display: none; }
-  .dl-row { grid-template-columns: 1fr; gap: 10px; padding: 12px 14px; }
+  .dl-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; }
+  .dl-app { width: 100%; margin-bottom: 2px; }
   .dl-cell { gap: 6px; }
   .dl-mob-plat, .dl-mob-sep { display: inline; }
 }

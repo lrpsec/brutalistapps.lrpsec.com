@@ -21,7 +21,7 @@
       b.type = "button";
       b.className = "index-item";
       b.setAttribute("data-i", String(i));
-      b.innerHTML = '<span class="num">' + B.pad(i + 1) + '</span>' + B.icon(a.id) + '<span class="nm" data-app-name="' + a.id + '"></span><span class="pf" aria-hidden="true">' + (a.win && a.and ? "W·A" : a.win ? "W" : "A") + "</span>";
+      b.innerHTML = '<span class="num">' + B.pad(i + 1) + '</span>' + B.icon(a.id) + '<span class="nm" data-app-name="' + a.id + '"></span><span class="pf" aria-hidden="true">' + (a.win && a.and ? "W·L·A" : a.win ? "W·L" : "A") + "</span>";
       b.addEventListener("click", function () { select(i, false); });
       list.appendChild(b);
 
@@ -57,7 +57,7 @@
     $("#stage-device").setAttribute("data-kind", kind);
     var seg = $("#platform-seg");
     seg.innerHTML = "";
-    [["windows", "windows", a.win], ["android", "android", a.and]].forEach(function (o) {
+    [["windows", "desktop", a.win], ["android", "mobile", a.and]].forEach(function (o) {
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = B.t(o[1]);
@@ -75,7 +75,7 @@
       li.textContent = f;
       specs.appendChild(li);
     });
-    $("#spec-platforms").textContent = a.win && a.and ? B.t("windows") + " · " + B.t("android") : a.win ? B.t("windows") : B.t("android");
+    $("#spec-platforms").textContent = a.win && a.and ? B.t("windows") + " · " + B.t("linux") + " · " + B.t("android") : a.win ? B.t("windows") + " · " + B.t("linux") : B.t("android");
     $("#step-count").textContent = B.pad(idx + 1) + " — " + B.pad(N);
     var prev = APPS[(idx + N - 1) % N], next = APPS[(idx + 1) % N];
     $("#prev-label").textContent = B.appName(prev.id);
@@ -128,6 +128,7 @@
     var h = '<div class="dl-row dl-row-head">' +
       '<span class="dl-col-app" data-t="apps"></span>' +
       '<span class="dl-col-win" data-t="windows"></span>' +
+      '<span class="dl-col-lin" data-t="linux"></span>' +
       '<span class="dl-col-and" data-t="android"></span>' +
     '</div>';
     APPS.forEach(function (a, i) {
@@ -140,8 +141,12 @@
         '</div>' +
         '<div class="dl-cell dl-cell-win">' +
           (a.win
-            ? '<button type="button" class="btn btn-fill dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '-Setup.exe" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="windows"></span><span class="dl-mob-sep"> · </span>Setup</span><span class="dl-fmt">.exe</span></button>' +
-              '<button type="button" class="btn dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '-Portable.exe" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="windows"></span><span class="dl-mob-sep"> · </span>Portable</span><span class="dl-fmt">.exe</span></button>'
+            ? '<button type="button" class="btn btn-fill dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '-Setup.exe" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="windows"></span><span class="dl-mob-sep"> · </span>Setup</span><span class="dl-fmt">.exe</span></button>'
+            : '<span class="dl-na">—</span>') +
+        '</div>' +
+        '<div class="dl-cell dl-cell-lin">' +
+          (a.win
+            ? '<button type="button" class="btn dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '.AppImage" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="linux"></span><span class="dl-mob-sep"> · </span>AppImage</span><span class="dl-fmt">.AppImage</span></button>'
             : '<span class="dl-na">—</span>') +
         '</div>' +
         '<div class="dl-cell dl-cell-and">' +
