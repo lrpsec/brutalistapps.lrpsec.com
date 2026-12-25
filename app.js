@@ -36,7 +36,7 @@
     D.SOON.forEach(function (s) {
       var d = document.createElement("div");
       d.className = "index-item soon";
-      d.innerHTML = '<span class="num">—</span>' + B.icon(s.id) + '<span class="nm" data-app-name="' + s.id + '"></span><span class="pf" data-t="comingSoon"></span>';
+      d.innerHTML = '<span class="num">-</span>' + B.icon(s.id) + '<span class="nm" data-app-name="' + s.id + '"></span><span class="pf" data-t="comingSoon"></span>';
       list.appendChild(d);
       var c = document.createElement("span");
       c.className = "chip soon";
@@ -76,7 +76,7 @@
       specs.appendChild(li);
     });
     $("#spec-platforms").textContent = a.win && a.and ? B.t("windows") + " · " + B.t("linux") + " · " + B.t("android") : a.win ? B.t("windows") + " · " + B.t("linux") : B.t("android");
-    $("#step-count").textContent = B.pad(idx + 1) + " — " + B.pad(N);
+    $("#step-count").textContent = B.pad(idx + 1) + " / " + B.pad(N);
     var prev = APPS[(idx + N - 1) % N], next = APPS[(idx + 1) % N];
     $("#prev-label").textContent = B.appName(prev.id);
     $("#next-label").textContent = B.appName(next.id);
@@ -142,17 +142,17 @@
         '<div class="dl-cell dl-cell-win">' +
           (a.win
             ? '<button type="button" class="btn btn-fill dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '-Setup.exe" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="windows"></span><span class="dl-mob-sep"> · </span>Setup</span><span class="dl-fmt">.exe</span></button>'
-            : '<span class="dl-na">—</span>') +
+            : '<span class="dl-na">-</span>') +
         '</div>' +
         '<div class="dl-cell dl-cell-lin">' +
           (a.win
             ? '<button type="button" class="btn dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '.AppImage" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="linux"></span><span class="dl-mob-sep"> · </span>AppImage</span><span class="dl-fmt">.AppImage</span></button>'
-            : '<span class="dl-na">—</span>') +
+            : '<span class="dl-na">-</span>') +
         '</div>' +
         '<div class="dl-cell dl-cell-and">' +
           (a.and
             ? '<button type="button" class="btn dl-btn dl-sm" data-dl-pending="true" data-asset="' + slug + '.apk" aria-disabled="true"><span class="dl-ico" aria-hidden="true">↓</span><span class="dl-label"><span class="dl-mob-plat" data-t="android"></span><span class="dl-mob-sep"> · </span>APK</span><span class="dl-fmt">.apk</span></button>'
-            : '<span class="dl-na">—</span>') +
+            : '<span class="dl-na">-</span>') +
         '</div>' +
       '</div>';
     });
